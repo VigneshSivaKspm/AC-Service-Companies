@@ -1,0 +1,103 @@
+:root {
+  --color-arctic-blue: #1769aa;
+  --color-cooling-navy: #17344d;
+  --color-fresh-aqua: #22b8b3;
+  --color-ice-mint: #cdefea;
+  --color-frost-white: #f8fcfe;
+  --color-glacier-mist: #eaf4fa;
+  --color-pale-aqua: #e0f5f4;
+  --color-midnight-arctic: #102b40;
+  --color-deep-slate: #223746;
+  --color-cool-grey: #647987;
+  --color-ice-grey: #d7e5eb;
+  --color-warm-amber: #e8b35b;
+
+  /* Mandatory Fixed Legendary One Gradient — independent of LEO AC brand palette */
+  --legendary-one-gradient: linear-gradient(
+    90deg,
+    #0066e6 0%,
+    #22c8f4 28%,
+    #65d6b1 55%,
+    #91d66a 78%,
+    #c9ee48 100%
+  );
+  --legendary-one-fallback: #22c8f4;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--color-frost-white);
+  color: var(--color-deep-slate);
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-tech {
+  font-family: 'IBM Plex Sans', monospace, sans-serif;
+}
+
+.container-leo {
+  width: 100%;
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-leo {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.section-pad {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-top: 5.75rem;
+    padding-bottom: 5.75rem;
+  }
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-fresh-aqua);
+  outline-offset: 3px;
+}
+
+/* Legendary One Developer Credit styling */
+.legendary-one-link {
+  color: var(--legendary-one-fallback);
+  background-image: var(--legendary-one-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.legendary-one-link:hover {
+  filter: brightness(1.12);
+}
+
+.legendary-one-link:focus-visible {
+  outline: 2px solid #22c8f4;
+  outline-offset: 3px;
+  border-radius: 4px;
+}

@@ -1,0 +1,67 @@
+/* Subtle airflow-inspired transitions and reduced-motion safeguards */
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes airflowDrift {
+  0%,
+  100% {
+    transform: translateX(0px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(10px);
+    opacity: 0.85;
+  }
+}
+
+.animate-hero-reveal {
+  animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-reveal-delay-1 {
+  animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-hero-reveal-delay-2 {
+  animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-airflow-line {
+  animation: airflowDrift 7s ease-in-out infinite;
+}
+
+/* Smooth panel switching */
+.panel-fade-in {
+  animation: heroReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Ensure AOS never leaves content invisible if JS hasn't triggered yet or fails */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .animate-hero-reveal,
+  .animate-hero-reveal-delay-1,
+  .animate-hero-reveal-delay-2,
+  .animate-airflow-line,
+  .panel-fade-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
